@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "The price of memory in the repeated prisoner's dilemma: exact cost thresholds for finite automata"
+authors:
+  - family-names: Bushko
+    given-names: Michael
+    orcid: "https://orcid.org/0009-0000-9485-3239"
+version: "1.0"
+date-released: 2026-12-17
+doi: 10.5281/zenodo.25318177
+repository-code: "https://github.com/tonal-architect/price-of-memory"
+license: MIT
