@@ -5,8 +5,8 @@ authors:
   - family-names: Bushko
     given-names: Michael
     orcid: "https://orcid.org/0009-0000-9485-3239"
-version: "1.0"
-date-released: 2026-12-17
-doi: 10.5281/zenodo.25318177
+version: "1.1"
+date-released: 2026-12-18
+doi: 10.5281/zenodo.25318176
 repository-code: "https://github.com/tonal-architect/price-of-memory"
 license: MIT

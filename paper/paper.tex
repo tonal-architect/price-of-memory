@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hyphens]{url}
 \usepackage{graphicx}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={The price of memory in the repeated prisoner's dilemma: exact cost thresholds for finite automata},pdfauthor={Michael Bushko}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -20,18 +20,16 @@
 prisoner's dilemma: exact cost thresholds for finite automata}
 \author{Michael Bushko}
 \address{Independent researcher, Pennsylvania, USA}
+\email{pro.michael.bushko@gmail.com}
+\urladdr{https://orcid.org/0009-0000-9485-3239}
 \subjclass[2020]{Primary 91A20; Secondary 91A26, 68Q45}
 \keywords{repeated prisoner's dilemma, finite automata, complexity cost, Nash equilibrium, bounded rationality}
-\date{December 17, 2026. Version 1.0, \url{https://doi.org/10.5281/zenodo.25318177}}
+\date{December 18, 2026. Version 1.1. All versions at \url{https://doi.org/10.5281/zenodo.25318176}}
 
 \begin{document}
 
 \begin{abstract}
-Two players repeat the prisoner's dilemma forever. Their strategies are finite automata, and each player pays a price $\la$ per round for every state of memory. How high can the
-price be before mutual defection is the only equilibrium? Muhammad and Joseph (2026) conjectured exact answers for Nash equilibrium and for semi-perfect equilibrium, in which no player gains by switching machines
-at any point of the play. The Nash conjecture has since been proved, with a Lean formalisation, in a public repository, and the semi-perfect one by Tseng on part of the payoff range. We prove the semi-perfect
-conjecture in full, for automata of every size, and extend the Nash formula to all payoffs. The answer stays exact when the two players pay different prices: only the larger price matters. It also stays exact when each
-further state costs at least as much as the one before. All these results are verified in the proof assistant Lean. Shorter results on cheaper additional memory, small machines, start-up phases, discounting, mistakes and random choices are stated at the end, with proofs in appendices.
+Two players repeat the prisoner's dilemma using finite automata. Each pays a price per state in every round. At what price must every equilibrium yield the mutual-defection payoff? Muhammad and Joseph (2026) conjectured thresholds for Nash equilibrium and for semi-perfect equilibrium, which allows a switch of machines at every point on the path of play. Earlier work established the Nash formula on the conjectured range and the semi-perfect formula on part of that range. We give both thresholds for $T>R>P>S$ and $2R>T+S$. With different linear prices the larger price determines both thresholds. For increasing convex costs the semi-perfect criterion depends only on the cost of the second state, while the Nash criterion can involve both cost schedules at larger sizes. Lean verifies Theorems~1 and~2 and Corollaries~3--5. Further results on decreasing marginal costs, small machines, start-up phases, discounting, mistakes and random choice lie outside the formal verification.
 \end{abstract}
 
 \maketitle
@@ -55,7 +53,7 @@ machine at the start. It is a \emph{semi-perfect equilibrium} (SPE) if neither g
 round of the play, with the opponent continuing from its current state and the player's
 current machine still charged for all its states. Every SPE is an NE. Let $\MC$ and $\MD$ be the
 one-state machines that always cooperate and always defect. The pair $(\MD,\MD)$ is an equilibrium at
-every price, with payoff $(P,P)$. The question is when it is the only one.
+every price, with payoff $(P,P)$. We ask when any equilibrium yields a different payoff. Throughout, SPE means semi-perfect. Switching is tested along actual play, with no requirement at histories that the machines never reach.
 
 \subsection*{The main results}
 How high can the price be before full cooperation, or anything other than mutual defection, is impossible? Define
@@ -115,7 +113,7 @@ With linear costs \eqref{eq:N} says $\la^{(i)}\le g(N)$ for both $i$, and some $
 $\max_i\la^{(i)}\le\la_2$.
 \end{proof}
 
-So a player with cheap memory cannot make up for a partner whose memory is expensive.
+For linear costs, a player with cheap memory cannot offset a partner's higher price. In the convex case the same $N$ must work for both players in \eqref{eq:N}. For an illustration of the two equilibrium notions, take $(T,R,P,S)=(10,9,1,0)$. Then $\alt=1/2$ while $g(1)=7/2$ and $g(N)<8/(N+1)$ for $N\ge2$. Thus the Nash threshold is seven times the semi-perfect threshold.
 
 \subsection*{Earlier proofs}
 Others have worked on these conjectures since they appeared, and part of Theorem~\ref{thm:main} is theirs. For $2P\le R+S$ the Nash formula $\la_4=\max\{\la_2,\alt\}$
@@ -153,6 +151,17 @@ $F$ & short for $\frac{T+S}2-P$, the gain from taking turns (Section~\ref{sec:mo
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Result & Cost assumptions & Verification\\\midrule
+Theorem~\ref{thm:main} & Common linear price & Proof and Lean\\
+Theorem~\ref{thm:gen}, Corollary~\ref{cor:weak} & Convex bills, unequal prices & Proof and Lean\\
+Corollaries~\ref{cor:closed}--\ref{cor:second} & Linear or convex, $2P\le R+S$ & Proof and Lean\\
+Section~\ref{sec:more} & Variant-specific & Appendices B--H\\\bottomrule
+\end{tabular}
+\end{center}
 
 \section{A worked example}\label{sec:example}
 
@@ -466,7 +475,7 @@ So the second state alone can cost any amount below $F$, or below $R-P$ for an N
 The second state costs $\frac65$, between $\alt=1$ and $F=\frac32$, and every further state costs $\frac1{10}$. Neither condition of Theorem~\ref{thm:gen} holds, but two copies of the machine of Figure~\ref{fig:block} are an SPE (Appendix~\ref{app:concave}).
 
 \subsection*{Small machines}
-For $n\ge2$ let $\Lambda(n)$ be the largest constant price $\la>0$ at which an SPE with payoff different from $(P,P)$ and exactly $n$ states per machine exists, and $\Lambda(n)=0$ if there is none. By Theorem~\ref{thm:main}, $\Lambda(2)=\max\{0,\alt\}$, attained by the alternating pair of \cite[Proposition 7]{MJ}, and $\Lambda(n)\le\max\{0,2\alt/(n-1)\}$ for $n\ge3$.
+For $n\ge2$ let $\Lambda(n)$ be the largest constant price $\la>0$ at which an SPE with payoff different from $(P,P)$ and exactly $n$ states per machine exists, and $\Lambda(n)=0$ if there is none. By Theorem~\ref{thm:main}, $\Lambda(2)=\max\{0,\alt\}$. If $\alt>0$, the alternating pair of \cite[Proposition 7]{MJ} attains this price. Otherwise no positive price qualifies. Moreover, $\Lambda(n)\le\max\{0,2\alt/(n-1)\}$ for $n\ge3$.
 
 \begin{theorem}\label{thm:sizes}
 Let $B=T-R$ and $F=\frac{T+S}2-P$. Then
@@ -476,7 +485,7 @@ Let $B=T-R$ and $F=\frac{T+S}2-P$. Then
 \]
 \end{theorem}
 
-For larger sizes we computed $\Lambda$ by exact enumeration. It need not decrease:
+The following computer-assisted calculation uses the opposite cycles of Appendix~\ref{app:sizes} and exact rational comparisons (Appendix~\ref{app:checks}). In the second row $\Lambda$ rises from three states to four.
 \[
 \begin{array}{c|ccccc} n&2&3&4&5&6\\ \hline
 (5,3,1,0)&1&\frac13&\frac3{10}&\frac16&\frac2{15}\\[3pt]
@@ -524,6 +533,8 @@ Now let each player choose a machine at random, independently, and let payoffs b
 Let $0<\la\le\frac{(R-P)(P-S)}{R-S}$. If both players choose $G$ with probability $p=\frac{\la}{R-P}$ and $\MD$ otherwise, this is an equilibrium among all random choices of finite machines. With probability $p^2$ the players cooperate in every round. Each player\textquoteright s utility is $P-\la$, the same as at $(\MD,\MD)$.
 \end{theorem}
 
+To see the incentive constraint, a reply earns at most $R$ against $G$ and at most $P$ against $\MD$. A reply with at least two states therefore earns at most $P+p(R-P)-2\la=P-\la$ net. A one-state defector attains this value. A one-state cooperator cannot improve on it precisely when $pR+(1-p)S\le P$. This gives the stated bound, and mixing replies preserves it.
+
 For $(T,R,P,S)=(3,2,0,-2)$ the bound is $1$, while $\la_4=\frac12$. For $(5,3,1,0)$ it is $\frac23<\la_4=1$. So for some payoffs cooperation can occur at costs at which no deterministic equilibrium other than mutual defection exists, though only with probability $p^2$ (at most $\frac14$ in the first example), and the gain from it is used up by the cost of memory. We do not know the exact threshold for random choices.
 
 \section{Open problems}\label{sec:open}
@@ -547,7 +558,7 @@ thresholds say when an equilibrium exists, not whether players would find it.
 \section*{Use of AI tools}
 The proofs, the software and the text of this paper were written by an AI system (Claude, Anthropic)
 working under the author's direction. The proofs were checked again by separate sessions of the same
-system. Sections~\ref{sec:nash} and~\ref{sec:more} and Appendices~\ref{app:left} to~\ref{app:mixed} were also checked by a second AI system (ChatGPT, OpenAI), with its own programs. It found one false intermediate statement and several imprecise ones, which have been corrected, and no error in a theorem. The author has read the paper but has not checked the proofs in detail, and it has not yet been reviewed by an outside mathematician. Theorems~\ref{thm:main} and~\ref{thm:gen} and Corollaries~\ref{cor:weak} to~\ref{cor:second} were also verified in Lean (Appendix~\ref{app:lean}). The formal statements and proofs were written by Claude. The author takes full responsibility for the
+system. Sections~\ref{sec:nash} and~\ref{sec:more} and Appendices~\ref{app:left} to~\ref{app:mixed} were also checked by a second AI system (ChatGPT, OpenAI), with its own programs. It found one false intermediate statement and several imprecise ones, which have been corrected, and no error in a theorem. The author has read the paper but has not checked the proofs in detail, and it has not yet been reviewed by an outside mathematician. Theorems~\ref{thm:main} and~\ref{thm:gen} and Corollaries~\ref{cor:weak} to~\ref{cor:second} were also verified in Lean (Appendix~\ref{app:lean}). Claude wrote the formal statements and proofs. OpenAI Codex (GPT-6) rebuilt the Lean project, checked the main definitions, corrected the enumeration and start-up checks, independently tested the two rows of thresholds and revised the manuscript. The author takes full responsibility for the
 content.
 
 \appendix
@@ -814,11 +825,24 @@ For Theorem~\ref{thm:gen} we drew pairs of convex cost functions at random and c
 $60\,000$ pairs on $300$ payoff vectors for $n\le3$ and $12\,000$ pairs on $60$ payoff vectors for $n\le4$. There was no disagreement, for NE or for SPE.
 
 Theorem~\ref{thm:sizes} was compared with enumeration for $600$ random payoff vectors for $n=3$ and $168$ for $n=4$, the best average in Lemma~\ref{lem:block} for $m\le5$ and its other claims for $m=2$, and Theorem~\ref{thm:mixed} against all replies with at most three states for $300$ payoff vectors, without disagreement. In floating-point arithmetic, Theorem~\ref{thm:err} was checked against all
-two-state replies, and the convergence of $\la_4(\beta)$ in Theorem~\ref{thm:disc} for four payoff vectors with $\beta$ up to $0.999$ and at most three states.
+two-state replies, and the convergence of $\la_4(\beta)$ in Theorem~\ref{thm:disc} for four payoff vectors with two and three states at $\beta=0.9,0.99$ and two states at $\beta=0.999$.
 
 We also tested the deviations constructed for equal costs in the proof of (a) and in Proposition~\ref{prop:opp} on
-$257\,810$ random cycles of up to $12$ states, and the main-diagonal bound for $\MD$ on $136\,427$ machines. The programs are
-\texttt{verify\_exact.py}, \texttt{test\_steps.py}, \texttt{convex\_check.py}, \texttt{example\_and\_startup.py}, \texttt{v3\_checks.py}, \texttt{v3\_more.py}, \texttt{sizes.py}, \texttt{warmup.py}, \texttt{warmup\_lp.py}, \texttt{warmup\_example.py}, \texttt{warmup\_verify.py}, \texttt{startup.py} and \texttt{mistakes2.py}.
+$257\,810$ random cycles of up to $12$ states, and the main-diagonal bound for $\MD$ on $136\,427$ machines. The archive README lists the program, working directory and command for each check. The checks for the size table use the following separate calculation.
+
+\subsection*{Exact enumeration for the two rows in Section~\ref{sec:more}}
+For each primitive cycle word of length $n$, up to rotation and exchange of players, consider one side at a time. Let $V$ be the total prescribed reward to that player. Give a transition with stage reward $u$ the weight $nu-V$. The cumulative weights on the prescribed cycle define a potential $h$ on the opponent's states, since one circuit has weight zero. A free edge $i\to j$ must satisfy
+\[
+ nu-V\le h(j)-h(i).
+\]
+A violation followed by prescribed edges back to $i$ would give a better cycle with at most $n$ states. Conversely these inequalities telescope along any closed walk. They exclude a gross improvement by replies of any size.
+
+For each allowed choice of free edges, \texttt{sizes.py} enumerates replies of size $k<n$ from every phase. It assigns outputs and transitions on first use, naming new states in order of discovery. Once a joint state repeats, the difference of cumulative rewards divided by the cycle length gives the exact reply mean $b$. The price must satisfy $(n-k)\la\le V/n-b$. For each side we maximize the minimum of these bounds over the opponent's free transitions. The two sets of transitions are independent for a fixed word. We take the smaller of the two maxima, then maximize over words.
+
+A second program, \texttt{exact\_sizes.py}, checks each proposed price $a/d$ directly. It sums the integer scores $d(nu-V)+n(n-k)a$ along each reply cycle. Nonpositive sums suffice for attainment. A strictly larger price is possible for the given machines precisely when all smaller replies give strictly negative sums, since there are only finitely many. Both calculations agree on all ten entries.
+
+\paragraph{Correction to version 1.0.}
+The earlier program scaled rewards by $720720$ and used integer division by the period. A joint cycle can have period $17$, which does not divide this scale. The corrected program compares ratios by cross multiplication. The example in \texttt{period17.py} tests this case. The table and the Lean results are unchanged.
 
 \section{Verification in Lean}\label{app:lean}
 
@@ -830,7 +854,7 @@ Lean \cite{Le} is a proof assistant: it accepts a proof only if every step follo
 \end{itemize}
 The results of Section~\ref{sec:more} are not covered, and neither are the remarks and examples in the text. For $\la_4$, $2P\le R+S$ and equal constant prices there is also the Lean proof of \cite{IC}. Its description suggested some of the steps of ours, but we did not use its code.
 
-The formal definitions follow Section~1: the payoff is the limit of the average payoffs, which is shown to exist, and the replacement machines are arbitrary finite machines. The verification uses no unproved assumption, only the three standard axioms of Lean. It was made with Lean~4.36.0. What Lean cannot check is that the formal definitions say what we mean. They take about 120 lines, in the files \texttt{Defs.lean} and \texttt{NashDefs.lean}. The Lean files and the programs of Appendix~\ref{app:checks} are published with this paper at \url{https://doi.org/10.5281/zenodo.25318177} and at \url{https://github.com/tonal-architect/price-of-memory}.
+The formal definitions follow Section~1: the payoff is the limit of the average payoffs, which is shown to exist, and the replacement machines are arbitrary finite machines. The verification uses no unproved assumption, only the three standard axioms of Lean. It was made with Lean~4.36.0. What Lean cannot check is that the formal definitions say what we mean. They take about 120 lines, in the files \texttt{Defs.lean} and \texttt{NashDefs.lean}. The Lean files and the programs of Appendix~\ref{app:checks} are published with this paper at \url{https://doi.org/10.5281/zenodo.25318176} (all versions).
 
 \subsection*{Nash equilibrium without the structure theorem}
 The formal proofs do not cite (F1)--(F3). For an NE, where players can switch only at the start, a best reply is described by a rule that names an action for each state of the opponent. In an equilibrium other than mutual defection such a rule leads through every state of the opponent, and it either always copies the opponent's action or always does the opposite. A potential argument, as in Step~3 below, shows that the repeating part of the play has the same property. This replaces (F3). The remaining small cases follow Appendix~\ref{app:left}.
@@ -865,7 +889,7 @@ automata, \emph{Econometrica} \textbf{56} (1988), no.~6, 1259--1281.
 \textbf{163} (2016), 342--364.
 \bibitem{Ho} T.-H. Ho, Finite automata play repeated prisoner's dilemma with information processing costs, \emph{Journal of Economic Dynamics and Control} \textbf{20} (1996), 173--207.
 \bibitem{IC} incrediblecrab, A proof that $\lambda_4=\max\{\lambda_2,\lambda_{\mathrm{alt}}\}$ in the repeated prisoner's dilemma with state costs, in the regular regime, GitHub repository
-\texttt{incrediblecrab/armchair-mathematics}, folder \texttt{results/prisoners-dilemma-state-cost-threshold}, commit \texttt{54450e3}, 4 December 2026.
+\path{incrediblecrab/armchair-mathematics}, commit \texttt{54450e3}, 4 December 2026, directory \path{results/prisoners-dilemma-state-cost-threshold}.
 \bibitem{Ju} H. C. Jung, Finite equilibrium tests for the repeated prisoner's dilemma with state costs, Zenodo preprint, version 1.0.1, 9 December 2026, \url{https://doi.org/10.5281/zenodo.24980910}.
 \bibitem{Le} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, Springer, 2021, 625--635.
 \bibitem{Ma} The mathlib Community, The Lean mathematical library, \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, 2020, 367--381.

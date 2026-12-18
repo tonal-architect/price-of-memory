@@ -1,0 +1,2 @@
+[[3, 0], [5, 1]] length 17 true 56/17 fixed scale 8479/2574 error 1/43758
+[[9, 0], [10, 1]] length 17 true 148/17 fixed scale 313723/36036 error 37/612612

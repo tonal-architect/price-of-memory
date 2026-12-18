@@ -1,8 +1,8 @@
 # The price of memory in the repeated prisoner's dilemma
 
-Paper, programs and Lean proofs for "The price of memory in the repeated prisoner's dilemma: exact cost thresholds for finite automata" (Michael Bushko, 2026), https://doi.org/10.5281/zenodo.25318177, version 1.0. The same files are on GitHub at https://github.com/tonal-architect/price-of-memory.
+Paper, programs and Lean proofs for "The price of memory in the repeated prisoner's dilemma: exact cost thresholds for finite automata" (Michael Bushko, 2026), https://doi.org/10.5281/zenodo.25318176, version 1.1 (all-versions DOI). Project repository at https://github.com/tonal-architect/price-of-memory.
 
-Two players repeat the prisoner's dilemma forever. Their strategies are small machines, and each player pays for every state of memory. How high can the price be before mutual defection is the only equilibrium? The paper gives exact answers for Nash equilibrium and for semi-perfect equilibrium, also when the two players pay different or increasing prices.
+Two players repeat the prisoner's dilemma forever. Their strategies are small machines, and each player pays for every state of memory. How high can the price be before every equilibrium yields the mutual-defection payoff? The paper gives exact answers for Nash equilibrium and for semi-perfect equilibrium, also when the two players pay different or increasing prices.
 
 ## What is whose
 
@@ -18,6 +18,10 @@ Two players repeat the prisoner's dilemma forever. Their strategies are small ma
 | `paper/` | `paper.pdf`, its LaTeX source, and the program that draws the figures |
 | `lean/` | Lean 4 proofs of Theorems 1 and 2 and Corollaries 3 to 5 (see `lean/README.md`) |
 | `code/` | the computer checks of Appendix H |
+
+## Changes in 1.1
+
+The original common scale did not represent every joint period. The revised programs use exact ratios and a separate integer threshold test. All ten published entries agree, as does the six-state example. The search no longer shares a mutable bound between parallel iterations. The start-up script resolves its sibling verifier by file path, checks its exit status and compares the answers. The formal sources are unchanged. OpenAI Codex (GPT-6) performed these corrections and checks, rebuilt the project and revised the exposition.
 
 ## Check the Lean proofs
 
@@ -41,10 +45,14 @@ Python 3 with the packages `numpy`, `numba` and `scipy`. Run inside `code/`:
 | `python extend/startup.py` | start-up states in all opposite-diagonal equilibria up to 4 states |
 | `python extend/v3_checks.py block` (or `mixed`, `size3`) | Lemma 16 (Theorem 14; Theorem 10 for 3 states) |
 | `python extend/v3_more.py` | Theorem 10 for 4 states; Theorems 12 and 13 in floating-point arithmetic |
-| `python extend/sizes.py 2,3,4,5` | the table of Lambda(n) (`6` for the last column, about an hour) |
+| python extend/sizes.py | maximize the price for both printed games, all ten entries |
+| python extend/exact_sizes.py | independently test attainment and exclude higher prices |
+| python extend/period17.py | reproduce the old scaling discrepancy and test the correction |
 | `python extend/warmup_example.py` | Theorem 11; a second program for it is below |
 | `python extend/warmup_lp.py 2,3,4` | the search described in open problem 2 (`5` for cycle length 5) |
 | `python extend/mistakes2.py 2 0.001 30` | the search described in open problem 3 |
+
+The five text files in code/ record the revised runs of sizes, exact_sizes, period17, v3_more and warmup_example. Run with assertions enabled. Tested with Python 3.12, NumPy 2.5.5, Numba 0.68.1 and SciPy 1.18.1. The size search accepts a comma-separated subset of 2 through 6 as an optional argument. Its command-line defaults cover the two printed games. For other valid integer games with payoffs of absolute value at most one million, use size_value(n, (T,R,P,S)) in sizes.py. The separate threshold test is specialized to the table.
 
 Theorem 11 again, with a program that shares no code with the first (state 5 is the start-up state, called 0 in the paper):
 
